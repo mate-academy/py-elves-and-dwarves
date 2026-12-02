@@ -7,13 +7,13 @@ class DwarfWarrior(Dwarf):
         self, nickname: str, favourite_dish: str, hummer_level: int
     ) -> None:
         super().__init__(nickname, favourite_dish)
-        self.__hummer_level = hummer_level
+        self._hummer_level = hummer_level
 
     def get_rating(self) -> int:
-        return 4 + self.__hummer_level
+        return 4 + self._hummer_level
 
     def player_info(self) -> str:
         return (
             f"Dwarf warrior {self.nickname}. {self.nickname} has a hummer "
-            f"of the {self.__hummer_level} level"
+            f"of the {self._hummer_level} level"
         )
