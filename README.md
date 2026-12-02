@@ -140,3 +140,4 @@ All classes should be defined in the corresponding modules.
 Functions should be defined in the `main.py` module.
 
 ### Note: Check your code using this [checklist](checklist.md) before pushing your solution.
+
