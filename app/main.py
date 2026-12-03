@@ -1,21 +1,17 @@
 from app.players.dwarves.dwarf import Dwarf
+from app.players.elves.elf import Elf
+from app.players.player import Player
 
 
-class DwarfBlacksmith(Dwarf):
-    def __init__(
-        self,
-        nickname: str,
-        favourite_dish: str,
-        skill_level: int,
-    ) -> None:
-        super().__init__(nickname, favourite_dish)
-        self._skill_level = skill_level
+def calculate_team_total_rating(team: list[Player]) -> int:
+    return sum(player.get_rating() for player in team)
 
-    def get_rating(self) -> int:
-        return self._skill_level
 
-    def player_info(self) -> str:
-        return (
-            f"Dwarf blacksmith {self.nickname} "
-            f"with skill of the {self._skill_level} level"
-        )
+def elves_concert(elves: list[Elf]) -> None:
+    for elf in elves:
+        elf.play_elf_song()
+
+
+def feast_of_the_dwarves(dwarves: list[Dwarf]) -> None:
+    for dwarf in dwarves:
+        dwarf.eat_favourite_dish()
