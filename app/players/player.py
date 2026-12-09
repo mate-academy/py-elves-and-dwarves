@@ -11,7 +11,7 @@ class Player(ABC):
     @abstractmethod
     def get_rating(
         self
-    ) -> None:
+    ) -> int:
         pass
 
     @abstractmethod
