@@ -17,5 +17,5 @@ class Player(ABC):
     @abstractmethod
     def player_info(
         self
-    ) -> None:
+    ) -> str:
         pass
