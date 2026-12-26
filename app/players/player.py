@@ -2,14 +2,10 @@ from abc import ABC, abstractmethod
 
 
 class Player(ABC):
-    def __init__(self, name: str, level: int, health: int) -> None:
+    def __init__(self, name: str, skills: dict) -> None:
         self.name = name
-        self.level = level
-        self.health = health
+        self.skills = skills
 
     @abstractmethod
-    def attack(self) -> None:
+    def get_rating(self) -> int:
         pass
-
-    def heal(self) -> None:
-        print(f"{self.name} heals")
