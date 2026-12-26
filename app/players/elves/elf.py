@@ -2,8 +2,11 @@ from app.players.player import Player
 
 
 class Elf(Player):
-    def attack(self) -> None:
-        print(f"{self.name} attacks")
+    def __init__(self, name: str, skills: dict) -> None:
+        super().__init__(name, skills)
 
-    def heal(self) -> None:
-        print(f"{self.name} heals with magic")
+    def get_rating(self) -> int:
+        return sum(self.skills.values())
+
+    def sing(self) -> None:
+        print(f"{self.name} is singing")
