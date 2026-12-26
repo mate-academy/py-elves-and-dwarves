@@ -2,11 +2,20 @@ from app.players.elves.elf import Elf
 
 
 class Druid(Elf):
-    def __init__(self, name: str, skills: dict) -> None:
-        super().__init__(name, skills)
-
-    def cast_spell(self) -> None:
-        print(f"{self.name} is casting a spell")
+    def __init__(
+        self,
+        nickname: str,
+        musical_instrument: str,
+        favourite_spell: str,
+    ) -> None:
+        super().__init__(nickname, musical_instrument)
+        self._favourite_spell = favourite_spell
 
     def get_rating(self) -> int:
-        return super().get_rating() + 15
+        return len(self._favourite_spell)
+
+    def player_info(self) -> str:
+        return (
+            f"Druid {self.nickname} with favourite spell "
+            f"{self._favourite_spell}"
+        )
