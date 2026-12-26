@@ -2,11 +2,20 @@ from app.players.elves.elf import Elf
 
 
 class ElfRanger(Elf):
-    def __init__(self, name: str, skills: dict) -> None:
-        super().__init__(name, skills)
-
-    def shoot_bow(self) -> None:
-        print(f"{self.name} is shooting an arrow")
+    def __init__(
+        self,
+        nickname: str,
+        musical_instrument: str,
+        bow_level: int,
+    ) -> None:
+        super().__init__(nickname, musical_instrument)
+        self._bow_level = bow_level
 
     def get_rating(self) -> int:
-        return super().get_rating() + 10
+        return self._bow_level * 3
+
+    def player_info(self) -> str:
+        return (
+            f"Elf ranger {self.nickname} "
+            f"with bow of the {self._bow_level} level"
+        )
