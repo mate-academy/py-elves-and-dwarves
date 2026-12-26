@@ -2,11 +2,20 @@ from app.players.dwarves.dwarf import Dwarf
 
 
 class DwarfWarrior(Dwarf):
-    def __init__(self, name: str, skills: dict) -> None:
-        super().__init__(name, skills)
-
-    def attack_with_axe(self) -> None:
-        print(f"{self.name} is attacking with an axe")
+    def __init__(
+        self,
+        nickname: str,
+        favourite_dish: str,
+        hummer_level: int,
+    ) -> None:
+        super().__init__(nickname, favourite_dish)
+        self._hummer_level = hummer_level
 
     def get_rating(self) -> int:
-        return super().get_rating() + 20
+        return self._hummer_level + 4
+
+    def player_info(self) -> str:
+        return (
+            f"Dwarf warrior {self.nickname} "
+            f"with hummer of the {self._hummer_level} level"
+        )
