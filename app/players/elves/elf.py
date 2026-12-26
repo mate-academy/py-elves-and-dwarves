@@ -2,11 +2,14 @@ from app.players.player import Player
 
 
 class Elf(Player):
-    def __init__(self, name: str, skills: dict) -> None:
-        super().__init__(name, skills)
+    def __init__(
+        self, nickname: str, musical_instrument: str
+    ) -> None:
+        super().__init__(nickname)
+        self._musical_instrument = musical_instrument
 
-    def get_rating(self) -> int:
-        return sum(self.skills.values())
-
-    def sing(self) -> None:
-        print(f"{self.name} is singing")
+    def play_elf_song(self) -> None:
+        print(
+            f"{self.nickname} is playing a song "
+            f"on the {self._musical_instrument}"
+        )
