@@ -1,6 +1,11 @@
-from app.players.dwarves.dwarf import Dwarf
-from app.players.elves.elf import Elf
-from app.players.player import Player
+try:
+    from .players.dwarves.dwarf import Dwarf
+    from .players.elves.elf import Elf
+    from .players.player import Player
+except ImportError:
+    from players.dwarves.dwarf import Dwarf
+    from players.elves.elf import Elf
+    from players.player import Player
 
 
 def calculate_team_total_rating(team: list[Player]) -> int:
